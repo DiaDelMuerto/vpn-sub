@@ -1,12 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
 <head>
-    <meta http-equiv="refresh" content="0; url=happ://import?url=https://raw.githubusercontent.com/diadelmuerto/vpn-sub/main/sub.txt">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>golDDuck — открыть Happ</title>
+  <style>
+    body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;
+      background:#0f1115;color:#eaeaea;display:flex;align-items:center;
+      justify-content:center;min-height:100vh;flex-direction:column;gap:16px}
+    a.btn{display:inline-block;padding:14px 28px;border-radius:12px;
+      background:#2ea043;color:#fff;text-decoration:none;font-weight:600}
+    .hint{color:#8b949e;font-size:14px;max-width:320px;text-align:center}
+  </style>
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var c = p.get("c");
+      var s = p.get("s");
+      var u = p.get("u");
+      var target;
+      if (c && s) {
+        target = s + c;
+      } else if (u) {
+        target = "happ://add/" + encodeURIComponent(u);
+      } else {
+        target = "happ://";
+      }
+      var a = document.getElementById("open");
+      if (a) a.setAttribute("href", target);
+      // авто-редирект
+      setTimeout(function () { location.replace(target); }, 150);
+    })();
+  </script>
 </head>
 <body>
-    <p>Открываем Happ...</p>
-    <script>
-        window.location.href = "happ://import?url=https://raw.githubusercontent.com/diadelmuerto/vpn-sub/main/sub.txt";
-    </script>
+  <h3 style="margin:0">golDDuck VPN</h3>
+  <a id="open" class="btn" href="happ://">Открыть в Happ</a>
+  <div class="hint">Если Happ не открылся автоматически — нажми кнопку ниже.</div>
 </body>
 </html>
